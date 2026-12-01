@@ -50,7 +50,7 @@ Get-ChildItem $Mezcla -File | Group-Object Extension | ForEach-Object {
         default { "$Dest/otros" }
     }
     if ($PSCmdlet.ShouldProcess("$($_.Count) archivo(s) $ext", "Mover a $destino")) {
-        $_.Group | Move-Item -Destination $destino
+        $_.Group | Move-Item -Destination $destino -Force
     }
 }
 
